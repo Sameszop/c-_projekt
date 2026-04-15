@@ -13,14 +13,12 @@ class Enemy
 {
 public:
     Enemy(Vector2 startPos, Texture2D enemyIcon);
-    
-    void Update(Vector2 playerPos);
+
+    void Update(Player player);
     void Draw();
     void LoseLife();
 
-    std::vector<Bullet>& GetBullets();
-    Enemy();
-    
+    std::vector<Bullet> &GetBullets();
 private:
     Vector2 position;
     Vector2 moveDir;

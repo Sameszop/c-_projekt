@@ -1,13 +1,19 @@
 #include "player.h"
 #include "config.h"
 
-#include <cmath> // for sqrt
-Player::Player(Vector2 startPos, float speed,Texture2D playerIcon)
-    : position(startPos), moveSpeed(speed), size(32.0f)
+#include <cmath>
+#include <iostream>
+
+bool inAnimation = false;
+float alpha = 1.0f;
+float animationTime = 0.0f;
+int lives = PLAYER_LIVES_START;
+
+Player::Player(Vector2 startPos, float speed, Texture2D playerIcon)
+    : position(startPos), moveSpeed(speed), size(32.0f), icon(playerIcon)
 {
-    icon = playerIcon;
 }
-void Player::Update()
+void Player::Update(float deltaTime)
 {
     Vector2 direction = {0, 0};
 
@@ -38,35 +44,67 @@ void Player::Update()
         position.x = WINDOW_WIDTH - size;
     if (position.y > WINDOW_HEIGHT - size)
         position.y = WINDOW_HEIGHT - size;
+
+    Draw(deltaTime);
 }
 
-void Player::Draw() const
+void Player::Draw(float deltaTime)
 {
+    if (inAnimation)
+    {
+        animationTime += deltaTime;
+
+        // blinking effect
+        alpha = (sinf(animationTime * 20.0f) + 1.0f) / 2.0f;
+
+        if (animationTime >= 1.0f) // animation lasts 1 second
+        {
+            inAnimation = false;
+            alpha = 1.0f; // reset
+            animationTime = 0;
+        }
+    }
+    Color tint = Fade(WHITE, alpha);
+
     Rectangle source = {
         0.0f,
         0.0f,
         (float)icon.width,
-        (float)icon.height
-    };
+        (float)icon.height};
 
     Rectangle dest = {
         position.x,
         position.y,
         HITBOX_SIZE,
-        HITBOX_SIZE
-    };
+        HITBOX_SIZE};
 
     DrawTexturePro(
         icon,
         source,
         dest,
-        { 0.0f, 0.0f },   // origin (top-left)
+        {0.0f, 0.0f},
         0.0f,
-        WHITE            // use WHITE unless you *want* tinting
-    );
+        tint);
 }
-
+int Player::getLives()
+{
+    return lives;
+}
 Vector2 Player::getPosition()
 {
     return position;
+}
+bool Player::isInAnimation()
+{
+    return inAnimation;
+}
+
+void Player::LoseLife()
+{
+    inAnimation = true;
+
+    lives -= 1;
+    std::cout << lives << std::endl;
+
+    alpha = (sinf(0.5 * 20.0f) + 1.0f) / 2.0f;
 }

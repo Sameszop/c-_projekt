@@ -2,6 +2,7 @@
 #include "config.h"
 #include "player.h"
 #include <cmath>
+#include <iostream>
 
 Enemy::Enemy(Vector2 startPos, Texture2D enemyIcon)
     : position(startPos),
@@ -17,27 +18,16 @@ Enemy::Enemy(Vector2 startPos, Texture2D enemyIcon)
     icon = enemyIcon;
 }
 
-Enemy::Enemy()
-    : position({00,00}),
-      size(32.0f),
-      moveSpeed(80.0f),
-      lives(3),
-      shootTimer(0.0f),
-      baseShootInterval(1.5f),
-      shootInterval(1.5f),
-      dirChangeTimer(0.0f)
-{
-    moveDir = {0.0f, 0.0f};
-    icon = LoadTexture("icons/enemy.png");
-}
+
 std::vector<Bullet> &Enemy::GetBullets()
 {
     static std::vector<Bullet> bullets;
     return bullets;
 }
 
-void Enemy::Update(Vector2 playerPos)
+void Enemy::Update(Player player)
 {
+    Vector2 playerPos = player.getPosition();
     float dt = GetFrameTime() * 2;
 
     // --- Irregular movement ---
@@ -87,10 +77,34 @@ void Enemy::Update(Vector2 playerPos)
     }
 
     // --- Update bullets ---
-    for (auto &b : GetBullets())
+    for (auto it = GetBullets().begin(); it != GetBullets().end();)
     {
-        b.position.x += b.velocity.x * dt;
-        b.position.y += b.velocity.y * dt;
+        it->position.x += it->velocity.x * dt;
+        it->position.y += it->velocity.y * dt;
+
+        Rectangle playerRect = {
+            playerPos.x,
+            playerPos.y,
+            PLAYER_WIDTH.x,
+            PLAYER_WIDTH.y};
+
+        Rectangle bulletRect = {
+            it->position.x,
+            it->position.y,
+            BULLET_SIZE,
+            BULLET_SIZE};
+
+        if (CheckCollisionRecs(playerRect, bulletRect) && !player.isInAnimation())
+        {
+            player.LoseLife();
+            
+
+            it = GetBullets().erase(it); 
+        }
+        else
+        {
+            ++it;
+        }
     }
 }
 void Enemy::Draw()
@@ -107,13 +121,7 @@ void Enemy::Draw()
         HITBOX_SIZE,
         HITBOX_SIZE};
 
-    DrawTexturePro(
-        icon,
-        source,
-        dest,
-        {0.0f, 0.0f},
-        0.0f,
-        WHITE);
+DrawTexturePro(icon, source, dest, {0,0}, 0.0f, WHITE);
     for (const Bullet &b : GetBullets())
     {
         DrawCircleV(b.position, BULLET_SIZE, RED);
