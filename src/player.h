@@ -21,3 +21,4 @@ private:
     float size;
     // int lives;
 };
+void DrawLives();

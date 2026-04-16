@@ -17,9 +17,7 @@ const std::string ICON_PATH = "";
 const int ENEMIES_NUM = 3;
 
 void initValues() {
-    std::cout << "TEST" << std::endl;
-    int monitor = GetCurrentMonitor();
 
-    WINDOW_WIDTH = GetMonitorWidth(monitor);
-    WINDOW_HEIGHT = GetMonitorHeight(monitor);
+    WINDOW_WIDTH = GetScreenWidth();
+    WINDOW_HEIGHT = GetScreenHeight();
 }

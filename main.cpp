@@ -7,16 +7,22 @@
 
 int main()
 {
-  
+
     InitWindow(0, 0, "STAR WARS Game");
-  initValues();
+    initValues();
     // IMPORTANT: wait until window exists
+
+    InitAudioDevice();
+
+    Music music = LoadMusicStream("icons/Star_Wars_Main_Theme_Song.mp3");
+    PlayMusicStream(music);
+    SetMusicVolume(music, 1.0f);
 
     SetWindowSize(WINDOW_WIDTH, WINDOW_HEIGHT);
     SetWindowPosition(0, 0);
 
-    ToggleBorderlessWindowed();
-    Texture2D background = LoadTexture("icons/stars.png");
+    ToggleFullscreen();
+    Texture2D background = LoadTexture("icons/background.png");
 
     Player player(PLAYER_WIDTH, PLAYER_SPEED, LoadTexture("icons/player_white.png"));
     std::vector<Enemy> enemies;
@@ -31,6 +37,7 @@ int main()
 
     while (!WindowShouldClose())
     {
+        UpdateMusicStream(music);
 
         for (int i = 0; i < ENEMIES_NUM; i++)
         {
@@ -38,26 +45,27 @@ int main()
         }
 
         BeginDrawing();
-
+        
         // Draw background FIRST
         DrawTexture(background, 0, 0, WHITE);
         player.Update(GetFrameTime());
-
+        DrawLives();
         // Then draw everything else on top
         for (int i = 0; i < ENEMIES_NUM; i++)
         {
             enemies[i].Draw();
         }
-
+        
         EndDrawing();
 
-        if (player.getLives() < 0)
+        if (player.getLives() <= 0)
         {
             std::cout << "Game Over" << std::endl;
             break;
         }
     }
-
+    UnloadMusicStream(music);
+    CloseAudioDevice();
     UnloadTexture(background); // cleanup
     CloseWindow();
     return 0;

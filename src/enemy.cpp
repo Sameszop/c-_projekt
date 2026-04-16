@@ -85,8 +85,8 @@ void Enemy::Update(Player player)
         Rectangle playerRect = {
             playerPos.x,
             playerPos.y,
-            PLAYER_WIDTH.x,
-            PLAYER_WIDTH.y};
+            HITBOX_SIZE,
+            HITBOX_SIZE};
 
         Rectangle bulletRect = {
             it->position.x,

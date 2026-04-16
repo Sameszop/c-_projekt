@@ -108,3 +108,21 @@ void Player::LoseLife()
 
     alpha = (sinf(0.5 * 20.0f) + 1.0f) / 2.0f;
 }
+
+
+void DrawLives()
+{
+    std::string text = "Lives: " + std::to_string(lives);
+
+    int fontSize = 20;
+    int padding = 20;
+
+    int textWidth = MeasureText(text.c_str(), fontSize);
+
+    int x = WINDOW_WIDTH - textWidth - padding;
+    int y = WINDOW_HEIGHT - fontSize - padding;
+
+    // optional shadow for readability
+    DrawText(text.c_str(), x + 2, y + 2, fontSize, BLACK);
+    DrawText(text.c_str(), x, y, fontSize, WHITE);
+}
