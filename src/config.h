@@ -3,7 +3,7 @@
 
 extern int WINDOW_WIDTH;
 extern int WINDOW_HEIGHT;
-extern const int PLAYER_LIVES_START;
+extern int PLAYER_LIVES;
 extern const float HITBOX_SIZE;
 extern const float BULLET_SIZE;
 extern const float BULLET_SPEED;

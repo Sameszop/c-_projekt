@@ -6,7 +6,7 @@
 
 int WINDOW_WIDTH = 1;
 int WINDOW_HEIGHT = 1;
-const int PLAYER_LIVES_START = 5;
+int PLAYER_LIVES = 5;
 const float HITBOX_SIZE = 80.0f;
 const float BULLET_SIZE = 10;
 const float BULLET_SPEED = 100.0f;

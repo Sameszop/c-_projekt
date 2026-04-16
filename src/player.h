@@ -8,7 +8,6 @@ public:
 
     void Update(float deltaTime);
     void Draw(float deltaTime);
-    int getLives();
     void LoseLife();
     Vector2 getPosition();
 

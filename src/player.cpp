@@ -7,7 +7,7 @@
 bool inAnimation = false;
 float alpha = 1.0f;
 float animationTime = 0.0f;
-int lives = PLAYER_LIVES_START;
+
 
 Player::Player(Vector2 startPos, float speed, Texture2D playerIcon)
     : position(startPos), moveSpeed(speed), size(32.0f), icon(playerIcon)
@@ -86,10 +86,6 @@ void Player::Draw(float deltaTime)
         0.0f,
         tint);
 }
-int Player::getLives()
-{
-    return lives;
-}
 Vector2 Player::getPosition()
 {
     return position;
@@ -103,8 +99,8 @@ void Player::LoseLife()
 {
     inAnimation = true;
 
-    lives -= 1;
-    std::cout << lives << std::endl;
+    PLAYER_LIVES -= 1;
+    std::cout << PLAYER_LIVES << std::endl;
 
     alpha = (sinf(0.5 * 20.0f) + 1.0f) / 2.0f;
 }
@@ -112,7 +108,7 @@ void Player::LoseLife()
 
 void DrawLives()
 {
-    std::string text = "Lives: " + std::to_string(lives);
+    std::string text = "Lives: " + std::to_string(PLAYER_LIVES);
 
     int fontSize = 20;
     int padding = 20;

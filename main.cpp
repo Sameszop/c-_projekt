@@ -14,7 +14,7 @@ int main()
 
     InitAudioDevice();
 
-    Music music = LoadMusicStream("icons/Star_Wars_Main_Theme_Song.mp3");
+    Music music = LoadMusicStream("assets/Star_Wars_Main_Theme_Song.mp3");
     PlayMusicStream(music);
     SetMusicVolume(music, 1.0f);
 
@@ -22,9 +22,9 @@ int main()
     SetWindowPosition(0, 0);
 
     ToggleFullscreen();
-    Texture2D background = LoadTexture("icons/background.png");
+    Texture2D background = LoadTexture("assets/background.png");
 
-    Player player(PLAYER_WIDTH, PLAYER_SPEED, LoadTexture("icons/player_white.png"));
+    Player player(PLAYER_WIDTH, PLAYER_SPEED, LoadTexture("assets/player_white.png"));
     std::vector<Enemy> enemies;
     for (int i = 0; i < ENEMIES_NUM; i++)
     {
@@ -32,7 +32,7 @@ int main()
             (float)GetRandomValue(0, WINDOW_WIDTH),
             (float)GetRandomValue(0, WINDOW_HEIGHT)};
 
-        enemies.push_back(Enemy(pos, LoadTexture("icons/enemy_white.png")));
+        enemies.push_back(Enemy(pos, LoadTexture("assets/enemy_white.png")));
     }
 
     while (!WindowShouldClose())
@@ -58,7 +58,7 @@ int main()
         
         EndDrawing();
 
-        if (player.getLives() <= 0)
+        if (PLAYER_LIVES <= 0)
         {
             std::cout << "Game Over" << std::endl;
             break;
